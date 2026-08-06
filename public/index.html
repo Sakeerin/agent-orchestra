@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGENT ORCHESTRA — Pipeline</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎼</text></svg>" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/pipeline.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <div class="logo">🎼</div>
+        <div>
+          <h1>AGENT ORCHESTRA</h1>
+          <p>
+            ห้องบัญชาการ multi-agent — <strong>Maestro</strong> รับโจทย์แล้วสั่ง
+            <strong>Presto · Cadenza · Tutti</strong> ทำงานขนานกัน แล้วสังเคราะห์กลับ
+            (เรียก Agent CLI จริง)
+          </p>
+        </div>
+        <div class="head-actions">
+          <a class="btn-nav btn-hive" href="/hive.html">🧠 Claude Hive →</a>
+          <a class="btn-nav btn-rpg" href="/rpg.html">⚔️ โหมด RPG →</a>
+          <span class="badge" id="status" data-state="waiting"><i class="dot"></i>พร้อมรับภารกิจ</span>
+        </div>
+      </header>
+
+      <section class="card ask">
+        <div class="ask-row">
+          <span class="ask-caret">❯</span>
+          <input
+            id="q"
+            type="text"
+            autocomplete="off"
+            placeholder="พิมพ์โจทย์ที่อยากให้ทีมช่วยหาคำตอบ…"
+          />
+          <button class="btn-primary" id="go">▶ เริ่มภารกิจ</button>
+          <button class="btn-cancel" id="cancel" disabled>■ ยกเลิก</button>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip">เปรียบเทียบ REST vs GraphQL vs gRPC สำหรับงาน backend ปี 2026</button>
+          <button class="chip">ควรเลือก PostgreSQL หรือ MongoDB สำหรับแอปใหม่ เพราะอะไร</button>
+          <button class="chip">แนวทางทำ authentication ที่ปลอดภัยใน web app ยุคนี้</button>
+          <button class="chip">microservices กับ monolith เลือกยังไงให้เหมาะกับทีมเล็ก</button>
+        </div>
+      </section>
+
+      <nav class="stepper" id="stepper">
+        <span class="step" data-phase="plan">1 · วางแผน</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="assign">2 · มอบหมาย</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="work">3 · ทำงานขนาน</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="synthesize">4 · สังเคราะห์</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="done">✓ เสร็จ</span>
+      </nav>
+
+      <div class="banner-err" id="banner"></div>
+
+      <div class="cols">
+        <!-- ทีมปฏิบัติการ -->
+        <section>
+          <div class="col-title"><span class="eyebrow">ทีมปฏิบัติการ · PIPELINE</span></div>
+
+          <article
+            class="card agent"
+            data-agent="maestro"
+            data-accent
+            style="--accent: var(--maestro)"
+          >
+            <div class="agent-head">
+              <div class="agent-avatar">🎼</div>
+              <div>
+                <div class="agent-name">Maestro</div>
+                <div class="agent-label">Claude Code · Orchestrator</div>
+              </div>
+              <div class="agent-badges">
+                <span class="badge" data-role="status" data-state="waiting"
+                  ><i class="dot"></i>รอ</span
+                >
+              </div>
+            </div>
+            <div class="cmd" data-role="cmd">claude -p "&lt;prompt&gt;" --output-format json</div>
+            <div class="agent-body empty" data-role="body">— รอรับโจทย์ —</div>
+          </article>
+
+          <div class="connector"></div>
+
+          <div class="workers">
+            <article
+              class="card agent"
+              data-agent="presto"
+              data-accent
+              style="--accent: var(--presto)"
+            >
+              <div class="agent-head">
+                <div class="agent-avatar">⚡</div>
+                <div>
+                  <div class="agent-name">Presto</div>
+                  <div class="agent-label">Codex · Worker</div>
+                </div>
+                <div class="agent-badges">
+                  <span class="badge" data-role="status" data-state="waiting"
+                    ><i class="dot"></i>รอ</span
+                  >
+                </div>
+              </div>
+              <div class="cmd" data-role="cmd">codex exec --json --skip-git-repo-check</div>
+              <div class="agent-body empty" data-role="body">— ยังไม่ได้รับ subtask —</div>
+            </article>
+
+            <article
+              class="card agent"
+              data-agent="cadenza"
+              data-accent
+              style="--accent: var(--cadenza)"
+            >
+              <div class="agent-head">
+                <div class="agent-avatar">🎹</div>
+                <div>
+                  <div class="agent-name">Cadenza</div>
+                  <div class="agent-label">OpenCode · Worker</div>
+                </div>
+                <div class="agent-badges">
+                  <span class="badge" data-role="status" data-state="waiting"
+                    ><i class="dot"></i>รอ</span
+                  >
+                </div>
+              </div>
+              <div class="cmd" data-role="cmd">opencode run "&lt;task&gt;"</div>
+              <div class="agent-body empty" data-role="body">— ยังไม่ได้รับ subtask —</div>
+            </article>
+
+            <article
+              class="card agent"
+              data-agent="tutti"
+              data-accent
+              style="--accent: var(--tutti)"
+            >
+              <div class="agent-head">
+                <div class="agent-avatar">🎻</div>
+                <div>
+                  <div class="agent-name">Tutti</div>
+                  <div class="agent-label">Antigravity · Worker</div>
+                </div>
+                <div class="agent-badges">
+                  <span class="badge" data-role="status" data-state="waiting"
+                    ><i class="dot"></i>รอ</span
+                  >
+                </div>
+              </div>
+              <div class="cmd" data-role="cmd">agy --print "&lt;task&gt;"</div>
+              <div class="agent-body empty" data-role="body">— ยังไม่ได้รับ subtask —</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- สายสื่อสาร -->
+        <section>
+          <div class="col-title">
+            <span class="eyebrow">✎ สายสื่อสารระหว่าง agent</span>
+            <span class="badge badge-live" id="live" hidden><i class="dot"></i>LIVE</span>
+          </div>
+          <div class="card feed" id="feed">
+            <p class="empty" id="feed-empty">
+              ยังไม่มีสัญญาณ — กด “เริ่มภารกิจ” เพื่อให้ agent เริ่มคุยกัน
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- คำตอบสุดท้าย -->
+      <section class="card final" id="final" data-accent style="--accent: var(--maestro)">
+        <div class="final-head">
+          <div>
+            <h2>คำตอบสุดท้าย</h2>
+            <p>Maestro สังเคราะห์จากผลของ worker ทั้งหมด</p>
+          </div>
+          <span class="cost" id="cost" hidden></span>
+        </div>
+        <div class="final-body" id="final-body"></div>
+        <div class="notice" id="notice" hidden></div>
+      </section>
+    </div>
+
+    <script type="module" src="/js/pipeline.js"></script>
+  </body>
+</html>

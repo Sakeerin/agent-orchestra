@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGENT ORCHESTRA — กิลด์ผู้กล้า</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⚔️</text></svg>" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/pipeline.css" />
+    <link rel="stylesheet" href="/css/rpg.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <div class="logo">⚔️</div>
+        <div>
+          <h1>GUILD OF AGENTS</h1>
+          <p>
+            หัวหน้ากิลด์ <strong>Maestro</strong> ประเมินเควสแล้วเลือกผู้กล้า
+            <strong>1 คน</strong> ที่เหมาะที่สุดออกเดินทาง — routing ไม่ใช่กระจายงานให้ทุกคน
+          </p>
+        </div>
+        <div class="head-actions">
+          <a class="btn-nav btn-hive" href="/">← Pipeline</a>
+          <a class="btn-nav btn-hive" href="/hive.html">🧠 Claude Hive</a>
+          <span class="badge" id="status" data-state="waiting"><i class="dot"></i>กิลด์พร้อมรับเควส</span>
+        </div>
+      </header>
+
+      <section class="quest-board">
+        <div class="col-title"><span class="eyebrow">▤ กระดานเควส · QUEST BOARD</span></div>
+        <div class="quest-row">
+          <span class="ask-caret" style="color: var(--gold-hi)">❯</span>
+          <input id="q" type="text" autocomplete="off" placeholder="เขียนเควสที่อยากให้ผู้กล้าออกไปทำ…" />
+          <button class="btn-quest" id="go">▶ รับเควส</button>
+          <button class="btn-cancel" id="cancel" disabled>■ ยกเลิก</button>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip">เปรียบเทียบ REST vs GraphQL vs gRPC backend ปี 2026</button>
+          <button class="chip">ออกแบบ authentication ที่ปลอดภัยสำหรับ web app ยุคนี้</button>
+          <button class="chip">เลือก PostgreSQL หรือ MongoDB สำหรับแอปใหม่ เพราะอะไร</button>
+          <button class="chip">สรุปวิธีทำ caching ให้ API เร็วขึ้นแบบเข้าใจง่าย</button>
+        </div>
+      </section>
+
+      <nav class="stepper gold" id="stepper">
+        <span class="step" data-phase="evaluate">1 · ประเมิน</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="pick">2 · เลือกผู้กล้า</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="work">3 · ผจญภัย</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="report">4 · รายงาน</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="done">5 · บทสรุป</span>
+      </nav>
+
+      <div class="banner-err" id="banner"></div>
+
+      <section class="office">
+        <div class="office-head">
+          <span class="eyebrow">⚑ สำนักงานกิลด์ · GUILD OFFICE</span>
+          <p class="office-note">
+            ตัวละครเดินไปมาในออฟฟิศ — พอได้รับมอบหมาย ผู้กล้าจะเดินไปนั่งทำงานที่โต๊ะตัวเอง
+            (ขึ้นสถานะ “กำลังทำงาน”) แล้วเดินมารายงานผลให้หัวหน้า
+          </p>
+        </div>
+        <canvas id="scene"></canvas>
+      </section>
+
+      <article
+        class="card master-card"
+        data-agent="maestro"
+        data-accent
+        style="--accent: var(--maestro)"
+      >
+        <div class="agent-head">
+          <div class="agent-avatar">🎼</div>
+          <div>
+            <div class="agent-name">Maestro</div>
+            <div class="hero-class">Guild Master · หัวหน้ากิลด์</div>
+          </div>
+          <div class="agent-badges">
+            <span class="badge" data-role="status" data-state="waiting"><i class="dot"></i>รอ</span>
+          </div>
+        </div>
+        <p class="muted" style="margin: 6px 0 0; font-size: 13px">
+          วางแผน · ประเมิน · สรุป · <strong>Claude Code</strong>
+        </p>
+        <div class="stats" data-stats='{"INT":5,"WIS":5,"CMD":5}'></div>
+        <div class="cmd">claude -p "&lt;prompt&gt;" --output-format json</div>
+      </article>
+
+      <div class="col-title"><span class="eyebrow">▸ ปาร์ตี้นักผจญภัย · THE PARTY</span></div>
+      <div class="party" id="party">
+        <article class="card hero" data-agent="presto" data-accent data-chosen="" style="--accent: var(--presto)">
+          <div class="ribbon">CHOSEN!</div>
+          <div class="agent-head">
+            <div class="agent-avatar">⚡</div>
+            <div>
+              <div class="agent-name">Presto</div>
+              <div class="hero-class">Scout · นักสำรวจ</div>
+            </div>
+            <div class="agent-badges">
+              <span class="badge" data-role="status" data-state="waiting"><i class="dot"></i>พร้อม</span>
+            </div>
+          </div>
+          <p class="muted" style="margin: 4px 0 0; font-size: 12.5px">ค้นเร็ว · ว่องไว · <strong>Codex</strong></p>
+          <div class="stats" data-stats='{"SPD":5,"INT":4,"LCK":3}'></div>
+          <div class="cmd" data-role="cmd">codex exec --json --skip-git-repo-check</div>
+          <div class="hero-reason" data-role="reason"></div>
+          <div class="hero-output" data-role="output"></div>
+        </article>
+
+        <article class="card hero" data-agent="cadenza" data-accent data-chosen="" style="--accent: var(--cadenza)">
+          <div class="ribbon">CHOSEN!</div>
+          <div class="agent-head">
+            <div class="agent-avatar">🎹</div>
+            <div>
+              <div class="agent-name">Cadenza</div>
+              <div class="hero-class">Mage · นักเวทวิเคราะห์</div>
+            </div>
+            <div class="agent-badges">
+              <span class="badge" data-role="status" data-state="waiting"><i class="dot"></i>พร้อม</span>
+            </div>
+          </div>
+          <p class="muted" style="margin: 4px 0 0; font-size: 12.5px">เจาะลึก · เหตุผลแน่น · <strong>OpenCode</strong></p>
+          <div class="stats" data-stats='{"INT":5,"WIS":4,"SPD":2}'></div>
+          <div class="cmd" data-role="cmd">opencode run "&lt;task&gt;"</div>
+          <div class="hero-reason" data-role="reason"></div>
+          <div class="hero-output" data-role="output"></div>
+        </article>
+
+        <article class="card hero" data-agent="tutti" data-accent data-chosen="" style="--accent: var(--tutti)">
+          <div class="ribbon">CHOSEN!</div>
+          <div class="agent-head">
+            <div class="agent-avatar">🎻</div>
+            <div>
+              <div class="agent-name">Tutti</div>
+              <div class="hero-class">Sage · นักคัมภีร์</div>
+            </div>
+            <div class="agent-badges">
+              <span class="badge" data-role="status" data-state="waiting"><i class="dot"></i>พร้อม</span>
+            </div>
+          </div>
+          <p class="muted" style="margin: 4px 0 0; font-size: 12.5px">รอบด้าน · มองภาพกว้าง · <strong>Antigravity</strong></p>
+          <div class="stats" data-stats='{"WIS":5,"INT":4,"DEF":4}'></div>
+          <div class="cmd" data-role="cmd">agy --print "&lt;task&gt;"</div>
+          <div class="hero-reason" data-role="reason"></div>
+          <div class="hero-output" data-role="output"></div>
+        </article>
+      </div>
+
+      <div class="col-title">
+        <span class="eyebrow">✎ บันทึกการผจญภัย</span>
+        <span class="badge badge-live" id="live" hidden><i class="dot"></i>LIVE</span>
+      </div>
+      <div class="card journal" id="journal">
+        <p class="empty" id="journal-empty">ยังไม่มีเควส — เขียนโจทย์แล้วกด “รับเควส”</p>
+      </div>
+
+      <section class="card verdict" id="verdict" data-accent style="--accent: var(--gold)">
+        <div class="final-head">
+          <div>
+            <h2>คำวินิจฉัยของหัวหน้ากิลด์</h2>
+            <p id="verdict-sub">Maestro สรุปจากรายงานของผู้กล้า</p>
+          </div>
+          <div class="cost-lines" id="cost" hidden></div>
+        </div>
+        <div class="final-body" id="verdict-body"></div>
+        <div class="notice" id="notice" hidden></div>
+      </section>
+
+      <p class="routing-note">
+        routing pattern · หัวหน้ากิลด์ <strong>Maestro</strong>=Claude Code · ผู้กล้า:
+        <strong>Presto</strong>=Codex · <strong>Cadenza</strong>=OpenCode ·
+        <strong>Tutti</strong>=Antigravity
+      </p>
+    </div>
+
+    <script type="module" src="/js/rpg.js"></script>
+  </body>
+</html>

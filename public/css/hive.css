@@ -1,0 +1,248 @@
+/* hive.css — โหมด 2: hub เดียวตรงกลาง แตก sub-agent ออกรอบวง */
+
+.hive-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── สนามวงโคจร ── */
+.orbit {
+  position: relative;
+  min-height: 620px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.orbit-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbit-lines line {
+  stroke: rgba(30, 215, 96, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  animation: flow 1.4s linear infinite;
+}
+
+.orbit-lines line[data-state='done'] {
+  stroke: rgba(30, 215, 96, 0.6);
+  stroke-dasharray: none;
+  animation: none;
+}
+
+.orbit-lines line[data-state='error'] {
+  stroke: rgba(243, 114, 127, 0.6);
+  stroke-dasharray: none;
+  animation: none;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* ── hub ── */
+.hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--surface-3);
+  box-shadow: var(--shadow-dialog);
+}
+
+.hub.busy {
+  animation: hubPulse 2.1s ease-in-out infinite;
+}
+
+@keyframes hubPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 215, 96, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(30, 215, 96, 0);
+  }
+}
+
+.hub-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.hub-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 6px;
+}
+
+.hub-role {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+  text-transform: uppercase;
+}
+
+/* ── node ของ sub-agent ── */
+.node {
+  position: absolute;
+  width: 236px;
+  transform: translate(-50%, -50%);
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--surface-3);
+  box-shadow: var(--shadow-card);
+  animation: pop 0.34s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.node[data-state='done'] {
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(30, 215, 96, 0.4);
+}
+
+.node[data-state='error'] {
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(243, 114, 127, 0.5);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+}
+
+.node-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.node-type {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.node[data-state='done'] .node-type {
+  color: var(--green);
+}
+
+.node-task {
+  font-size: 12px;
+  color: var(--text-2);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+}
+
+.node-result {
+  font-size: 12px;
+  color: var(--text-2);
+  max-height: 118px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.node-result.pending {
+  color: var(--text-3);
+  font-style: italic;
+}
+
+/* ── activity feed ── */
+.feed-entry {
+  border-left: 2px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
+  padding: 9px 12px;
+}
+
+.feed-entry[data-tag='start'] {
+  border-left-color: var(--border);
+}
+.feed-entry[data-tag='plan'] {
+  border-left-color: var(--border);
+}
+.feed-entry[data-tag='Task'] {
+  border-left-color: var(--border);
+}
+.feed-entry[data-tag='result'] {
+  border-left-color: var(--green);
+}
+.feed-entry[data-tag='synthesis'] {
+  border-left-color: var(--border);
+}
+.feed-entry[data-tag='error'] {
+  border-left-color: var(--negative);
+}
+
+.feed-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.feed-who {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.feed-tag {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.feed-text {
+  font-size: 12.5px;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+@media (max-width: 1100px) {
+  .hive-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orbit {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  /* จอแคบวางเป็นวงกลมไม่ไหว — เรียงลงมาเป็นรายการแทน */
+  .orbit-lines {
+    display: none;
+  }
+  .hub {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .node {
+    position: static;
+    transform: none;
+    width: 100%;
+  }
+}

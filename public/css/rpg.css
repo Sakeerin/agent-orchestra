@@ -1,0 +1,291 @@
+/* rpg.css — โหมด 3: กิลด์ผู้กล้า (พาเลตต์ทอง/กระดาษซ้อนบนธีมเดิม) */
+
+/* ── กระดานเควส ── */
+.quest-board {
+  background: var(--surface);
+  border-radius: var(--r-section);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.quest-board .col-title {
+  margin-bottom: 12px;
+}
+
+.quest-board .eyebrow {
+  color: var(--green);
+}
+
+.quest-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quest-row input {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface-2);
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 14px 20px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.quest-row input::placeholder {
+  color: var(--text-3);
+}
+
+.quest-row input:focus {
+  outline: none;
+  box-shadow: var(--shadow-inset);
+}
+
+/* stepper โทนทอง */
+.stepper.gold .step[data-on='1'] {
+  color: var(--green);
+  background: var(--surface-2);
+}
+
+/* ── ออฟฟิศกิลด์ ── */
+.office {
+  border-radius: var(--r-section);
+  padding: 12px;
+  background: var(--surface);
+  margin-bottom: 18px;
+}
+
+.office-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.office-note {
+  margin-left: auto;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--text-3);
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+/* ── การ์ดผู้กล้า ── */
+.master-card {
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.party {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hero {
+  padding: 13px 15px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.3s,
+    box-shadow 0.3s;
+}
+
+.hero[data-chosen='0'] {
+  opacity: 0.42;
+}
+
+.hero[data-chosen='1'] {
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(30, 215, 96, 0.45);
+}
+
+/* ริบบิ้นทแยงมุมขวาบน */
+.ribbon {
+  position: absolute;
+  top: 13px;
+  right: -34px;
+  width: 128px;
+  transform: rotate(38deg);
+  background: linear-gradient(135deg, var(--green), var(--green-dim));
+  color: #000000;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 3px 0;
+  display: none;
+}
+
+.hero[data-chosen='1'] .ribbon {
+  display: block;
+}
+
+.hero-class {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-weight: 600;
+}
+
+.stats {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-name {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--text-3);
+  width: 26px;
+  letter-spacing: 0.06em;
+}
+
+.pips {
+  display: flex;
+  gap: 3px;
+}
+
+.pip {
+  width: 11px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pip[data-on='1'] {
+  background: var(--green);
+}
+
+.hero-reason {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border-radius: var(--r-input);
+  padding: 8px 10px;
+  display: none;
+}
+
+.hero[data-chosen='1'] .hero-reason:not(:empty) {
+  display: block;
+}
+
+.hero-output {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  max-height: 260px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hero-timer {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* ── บันทึกการผจญภัย ── */
+.journal {
+  padding: 14px;
+  margin-bottom: 18px;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entry {
+  border-left: 2px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 0 8px 8px 0;
+  padding: 7px 12px;
+}
+
+.entry-who {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.entry-text {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* ── คำวินิจฉัย ── */
+.verdict {
+  padding: 18px 20px 20px;
+  display: none;
+}
+
+.verdict.show {
+  display: block;
+}
+
+.verdict h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--green);
+}
+
+.cost-lines {
+  margin-left: auto;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-2);
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.cost-lines b {
+  color: var(--green);
+}
+
+.routing-note {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+@media (max-width: 1000px) {
+  .party {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero[data-chosen='0'] {
+    display: none;
+  }
+  .office-note {
+    display: none;
+  }
+  #scene {
+    height: 320px;
+  }
+}

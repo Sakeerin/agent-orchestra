@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGENT ORCHESTRA — Claude Hive</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🧠</text></svg>" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/pipeline.css" />
+    <link rel="stylesheet" href="/css/hive.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <div class="logo">🧠</div>
+        <div>
+          <h1>CLAUDE HIVE</h1>
+          <p>
+            <strong>Maestro</strong> ตัวเดียวรับโจทย์ แล้วใช้ <strong>Task tool</strong> แตก
+            sub-agent ของตัวเองออกไปทำงานขนานกัน — เราแค่แอบดู stream แล้ววาดตามที่มันทำจริง
+          </p>
+        </div>
+        <div class="head-actions">
+          <a class="btn-nav btn-hive" href="/">← Pipeline</a>
+          <a class="btn-nav btn-rpg" href="/rpg.html">⚔️ โหมด RPG →</a>
+          <span class="badge" id="status" data-state="waiting"><i class="dot"></i>พร้อมรับภารกิจ</span>
+        </div>
+      </header>
+
+      <section class="card ask">
+        <div class="ask-row">
+          <span class="ask-caret">❯</span>
+          <input
+            id="q"
+            type="text"
+            autocomplete="off"
+            placeholder="พิมพ์โจทย์ให้ Maestro แตก sub-agent ไปช่วยกันหา…"
+          />
+          <button class="btn-primary" id="go">▶ เริ่ม</button>
+          <button class="btn-cancel" id="cancel" disabled>■ ยกเลิก</button>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip">เปรียบเทียบ React 19 กับ Vue 3.5 สำหรับโปรเจกต์ใหม่ปี 2026</button>
+          <button class="chip">สรุปแนวทาง caching ที่ดีที่สุดสำหรับ REST API</button>
+          <button class="chip">ข้อดีข้อเสียของ microservices เทียบ monolith สำหรับทีมเล็ก</button>
+          <button class="chip">วิธีออกแบบ rate limiting ที่ยืดหยุ่นและกัน abuse</button>
+        </div>
+      </section>
+
+      <nav class="stepper" id="stepper">
+        <span class="step" data-phase="plan">1 · วางแผน</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="delegate">2 · กระจาย sub-agent</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="work">3 · ทำงานขนาน</span>
+        <span class="step-arrow">→</span>
+        <span class="step" data-phase="synthesize">4 · สังเคราะห์</span>
+      </nav>
+
+      <div class="banner-err" id="banner"></div>
+
+      <div class="hive-cols">
+        <section>
+          <div class="col-title"><span class="eyebrow">○ HIVE · MAESTRO + SUB-AGENTS</span></div>
+          <div class="card orbit" id="orbit">
+            <svg class="orbit-lines" id="lines"></svg>
+            <div class="hub" id="hub">
+              <div>
+                <div class="hub-icon">🎼</div>
+                <div class="hub-name">Maestro</div>
+                <div class="hub-role">Claude Code · Orchestrator</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="col-title">
+            <span class="eyebrow">✎ ACTIVITY FEED · สายกิจกรรมของ hive</span>
+            <span class="badge badge-live" id="live" hidden><i class="dot"></i>LIVE</span>
+          </div>
+          <div class="card feed" id="feed">
+            <p class="empty" id="feed-empty">
+              ยังไม่มีกิจกรรม — พิมพ์โจทย์แล้วกด “เริ่ม” ให้ Maestro กระจาย sub-agent
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <section class="card final" id="final" data-accent style="--accent: var(--maestro)">
+        <div class="final-head">
+          <div>
+            <h2>คำตอบสุดท้าย</h2>
+            <p>Maestro สังเคราะห์จากผลของ sub-agent ทั้งหมด</p>
+          </div>
+          <span class="cost" id="cost" hidden></span>
+        </div>
+        <div class="final-body" id="final-body"></div>
+        <div class="notice" id="notice" hidden></div>
+      </section>
+    </div>
+
+    <script type="module" src="/js/hive.js"></script>
+  </body>
+</html>

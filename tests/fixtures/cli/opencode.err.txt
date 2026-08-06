@@ -1,0 +1,16 @@
+============================================================
+Bun v1.3.11 (af24e281) Windows x64 (baseline)
+Windows v.win11_dt
+CPU: sse42 avx avx2
+Args: "C:\Users\user\AppData\Roaming\npm\node_modules\opencode-ai\node_modules\opencode-windows-x64\bin\opencode.exe" "run" "ตอบกลับสั้นที่สุดว่า pong"
+Elapsed: 1ms | User: 31ms | Sys: 15ms
+RSS: 16.91MB | Peak: 16.91MB | Commit: 55.60MB | Faults: 4301
+
+panic(main thread): Segmentation fault at address 0x7FF75BD8DE41
+oh no: Bun has crashed. This indicates a bug in Bun, not your code.
+
+To send a redacted crash report to Bun's team,
+please file a GitHub issue using the link below:
+
+ https://bun.report/1.3.11/e_1af24e28AA4o24FmubqiMouqzwDCYKERNEL32.DLLu10LCSntdll.dll422qBA2u//Bikvj77C
+

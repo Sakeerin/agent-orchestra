@@ -1,0 +1,310 @@
+/*
+ * theme.css — ระบบดีไซน์ตาม DESIGN.md (แรงบันดาลใจจาก Spotify)
+ *
+ * หลักคิด "content-first darkness": UI ถอยไปอยู่ในเงา เหลือสีเดียวคือเขียว
+ * และเขียวใช้เชิงหน้าที่เท่านั้น — active / done / ปุ่มหลัก ไม่ใช้ตกแต่ง
+ *
+ * agent ไม่มีสีประจำตัวแล้ว แยกกันด้วย emoji + ชื่อ + ตำแหน่ง
+ * สีบอก "สถานะ" อย่างเดียว จะได้ไม่ปนกับ "ตัวตน"
+ */
+
+:root {
+  /* ── พื้นผิว: ลึกลงเป็นชั้น ── */
+  --bg: #121212; /* Level 0 — พื้นหลังหน้า */
+  --surface: #181818; /* Level 1 — การ์ด */
+  --surface-2: #1f1f1f; /* ปุ่ม อินพุต พื้นที่กดได้ */
+  --surface-3: #252525; /* การ์ดยกสูง */
+  --surface-hover: #272727;
+
+  /* ── ตัวอักษร ── */
+  --text: #ffffff;
+  --text-2: #b3b3b3; /* รอง ป้ายจาง เมนูที่ไม่ active */
+  --text-3: #7c7c7c; /* จางที่สุด */
+
+  /* ── accent เดียวของระบบ ── */
+  --green: #1ed760;
+  --green-dim: #1db954;
+
+  /* ── สีเชิงความหมาย ── */
+  --negative: #f3727f;
+  --warning: #ffa42b; /* ใช้กับป้าย MOCK */
+  --info: #539df5;
+
+  --border: #4d4d4d;
+  --border-light: #7c7c7c;
+
+  /* ── เงา: ต้องหนักถึงจะเห็นบนพื้นดำ ── */
+  --shadow-card: rgba(0, 0, 0, 0.3) 0px 8px 8px;
+  --shadow-dialog: rgba(0, 0, 0, 0.5) 0px 8px 24px;
+  --shadow-inset: rgb(18, 18, 18) 0px 1px 0px, rgb(124, 124, 124) 0px 0px 0px 1px inset;
+
+  /*
+   * ฟอนต์ SpotifyMixUI เป็นของเฉพาะ ใช้ไม่ได้ — ไล่ตาม fallback ที่ระบบกำหนด
+   * แล้วเติมฟอนต์ไทยเข้าไป เพราะ UI นี้เป็นภาษาไทยทั้งหมด
+   * (ระบบต้นทางรองรับหลายสคริปต์อยู่แล้ว การเติมไทยจึงอยู่ในเจตนาเดิม)
+   */
+  --font: 'Sarabun', 'IBM Plex Sans Thai', 'Leelawadee UI', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+
+  /*
+   * agent ไม่มีสีประจำตัวแล้ว — ทุกตัวเป็นเทากลางเหมือนกันหมด
+   * ตัวตนสื่อด้วย emoji + ชื่อ + ตำแหน่ง ส่วนสีสงวนไว้บอกสถานะอย่างเดียว
+   * (คงชื่อตัวแปรไว้เพื่อไม่ต้องรื้อ AGENTS.colorVar ฝั่ง server)
+   */
+  --maestro: #535353;
+  --presto: #535353;
+  --cadenza: #535353;
+  --tutti: #535353;
+
+  /* ── รัศมี ── */
+  --r-badge: 2px;
+  --r-input: 4px;
+  --r-card: 6px;
+  --r-section: 8px;
+  --r-pill: 500px;
+  --r-pill-full: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+/* ── การ์ด: ไม่มีเส้นขอบ ใช้เงากับเฉดต่างแทน ── */
+.card {
+  background: var(--surface);
+  border: none;
+  border-radius: var(--r-section);
+  position: relative;
+  overflow: hidden;
+}
+
+/* แถบสถานะบางที่ขอบซ้าย — เทาตอนรอ เขียวตอนทำงาน/เสร็จ */
+.card[data-accent]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent, #333);
+}
+
+/*
+ * แถบซ้ายเปลี่ยนสีตามสถานะของ badge ในการ์ดใบนั้นเอง
+ * ทำให้สีบอก "กำลังทำงาน / เสร็จ / พัง" ไม่ใช่ "นี่คือ agent ตัวไหน"
+ */
+.card:has(.badge[data-state='working'])::before,
+.card:has(.badge[data-state='done'])::before {
+  background: var(--green);
+}
+
+.card:has(.badge[data-state='error'])::before {
+  background: var(--negative);
+}
+
+/* ── ตัวอักษร ── */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.empty {
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ── แถบคำสั่ง ── */
+.cmd {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+  background: var(--bg);
+  border: none;
+  border-radius: var(--r-input);
+  padding: 8px 12px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ── badge: pill เล็ก ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 3px 12px;
+  border-radius: var(--r-pill-full);
+  background: var(--surface-2);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge[data-state='waiting'] {
+  color: var(--text-3);
+}
+
+.badge[data-state='working'] {
+  color: var(--green);
+}
+
+.badge[data-state='working'] .dot {
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+.badge[data-state='done'] {
+  color: var(--green);
+}
+
+.badge[data-state='error'] {
+  color: var(--negative);
+}
+
+.badge-mock {
+  color: var(--warning);
+  background: rgba(255, 164, 43, 0.12);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.badge-live {
+  color: var(--negative);
+  letter-spacing: 1.4px;
+}
+
+.badge-live .dot {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ── ปุ่ม: pill ทั้งหมด · uppercase + tracking กว้าง ── */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.btn-primary,
+.btn-cancel,
+.btn-quest,
+.btn-nav {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  transition:
+    transform 0.1s ease,
+    background 0.15s ease;
+}
+
+/* เขียวใช้กับปุ่มหลักเท่านั้น — เชิงหน้าที่ ไม่ใช่ตกแต่ง */
+.btn-primary,
+.btn-quest {
+  background: var(--green);
+  color: #000000;
+  padding: 14px 32px;
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-quest:hover:not(:disabled) {
+  background: #1fdf64;
+  transform: scale(1.04);
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border-light);
+  padding: 13px 24px;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--text);
+  transform: scale(1.04);
+}
+
+.btn-nav {
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-nav:hover {
+  background: var(--surface-hover);
+  transform: scale(1.04);
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--r-pill-full);
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-light);
+}
