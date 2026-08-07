@@ -29,7 +29,6 @@ const TILE_W = 62;
 const TILE_H = 31;
 const GRID = 8;
 const SPEED = 2.6; // ช่องต่อวินาที
-/** เขียวของระบบ — ใช้บอกว่าใครกำลังทำงานอยู่ */
 /** เขียวของระบบ — บอกว่าใครกำลังทำงานอยู่ */
 const ACTIVE = '#1ed760';
 
@@ -43,12 +42,17 @@ function makeRandom(seed: number): () => number {
 }
 
 export class IsoScene {
-  private readonly ctx: CanvasRenderingContext2D;
+  private ctx: CanvasRenderingContext2D;
   private readonly chars: Char[];
   private readonly rand = makeRandom(20260729);
   private raf = 0;
   private last = 0;
   private dpr = 1;
+  /** ขนาดกล่องที่แคชไว้ — อ่านจาก layout เฉพาะตอน resize ไม่ใช่ทุกเฟรม */
+  private w = 0;
+  private h = 0;
+  /** ฉากนิ่ง (พื้น กำแพง โต๊ะ) วาดครั้งเดียวเก็บไว้ — ทุกเฟรมแค่ drawImage ทับ */
+  private bg: HTMLCanvasElement | null = null;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -80,16 +84,34 @@ export class IsoScene {
 
   private readonly resize = (): void => {
     const rect = this.canvas.getBoundingClientRect();
+    this.w = rect.width;
+    this.h = rect.height;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.round(rect.width * this.dpr);
-    this.canvas.height = Math.round(rect.height * this.dpr);
+    this.canvas.width = Math.round(this.w * this.dpr);
+    this.canvas.height = Math.round(this.h * this.dpr);
+    this.bg = null; // ขนาดเปลี่ยน ต้องวาดฉากนิ่งใหม่
   };
+
+  /** วาดฉากที่ไม่เคยขยับลง canvas สำรอง ครั้งเดียวต่อขนาดหนึ่ง ๆ */
+  private buildBackground(): HTMLCanvasElement {
+    const c = document.createElement('canvas');
+    c.width = Math.round(this.w * this.dpr);
+    c.height = Math.round(this.h * this.dpr);
+    const g = c.getContext('2d')!;
+    g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    const real = this.ctx;
+    this.ctx = g;
+    this.drawWalls();
+    this.drawFloor();
+    for (const ch of this.chars) this.drawDesk(ch);
+    this.ctx = real;
+    return c;
+  }
 
   /** พิกัดตาราง → พิกัดจอ */
   private project(gx: number, gy: number): { sx: number; sy: number } {
-    const rect = this.canvas.getBoundingClientRect();
-    const originX = rect.width / 2;
-    const originY = rect.height / 2 - (GRID * TILE_H) / 2 + 46;
+    const originX = this.w / 2;
+    const originY = this.h / 2 - (GRID * TILE_H) / 2 + 46;
     return {
       sx: originX + (gx - gy) * (TILE_W / 2),
       sy: originY + (gx + gy) * (TILE_H / 2),
@@ -167,13 +189,11 @@ export class IsoScene {
 
   private draw(): void {
     const { ctx } = this;
-    const rect = this.canvas.getBoundingClientRect();
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.clearRect(0, 0, this.w, this.h);
 
-    this.drawWalls();
-    this.drawFloor();
-    for (const c of this.chars) this.drawDesk(c);
+    this.bg ??= this.buildBackground();
+    ctx.drawImage(this.bg, 0, 0, this.w, this.h);
 
     // วาดจากหลังไปหน้า ไม่งั้นตัวที่อยู่ไกลจะทับตัวที่อยู่ใกล้
     for (const c of [...this.chars].sort((a, b) => a.x + a.y - (b.x + b.y))) this.drawChar(c);
