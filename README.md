@@ -14,6 +14,20 @@ npm run dev
 
 ---
 
+## หน้าตา
+
+| Pipeline | Claude Hive |
+|---|---|
+| ![Pipeline](docs/shots/pipeline.png) | ![Claude Hive](docs/shots/hive.png) |
+| Maestro แตกโจทย์ → worker 3 ตัวรันขนานกัน | hub เดียวตรงกลาง แตก sub-agent ออกรอบวง |
+
+![RPG Guild](docs/shots/rpg.png)
+
+*RPG Guild — กระดานเควส · ออฟฟิศกิลด์แบบ isometric · ปาร์ตี้ผู้กล้าพร้อมค่าสเตตัส*
+
+> ภาพเป็นสถานะก่อนเริ่มงาน — พอกดเริ่มแล้วการ์ดจะทยอยเปลี่ยนสถานะ
+> มี sub-agent โผล่บนวงโคจร และตัวละครในฉาก RPG จะเดินไปนั่งทำงานที่โต๊ะ
+
 ## สามโหมด — คนละ orchestration pattern
 
 | โหมด | หน้า | Pattern | เกิดอะไรขึ้น |
