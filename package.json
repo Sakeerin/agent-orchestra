@@ -12,6 +12,7 @@
     "watch:client": "tsc -p tsconfig.client.json --watch",
     "build:client": "tsc -p tsconfig.client.json",
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.client.json",
+    "prestart": "npm run build",
     "start": "node dist/server.js",
     "capture": "tsx scripts/capture-fixtures.ts",
     "capture:hive": "tsx scripts/capture-hive.ts",
